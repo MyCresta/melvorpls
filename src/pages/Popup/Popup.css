@@ -1,0 +1,29 @@
+.App {
+  position: absolute;
+  top: 0px;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+  text-align: center;
+  height: 100%;
+  padding: 10px;
+  background-color: #282c34;
+}
+
+.baap {
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+.baap .name {
+  font-size: 2em;
+}
+
+.baap .title {
+  padding-right: 0.4em;
+}
+
+.baap label {
+  padding-bottom: 0.2em;
+}
