@@ -14,16 +14,16 @@
   display: flex;
   flex-direction: column;
   color: white;
-}
 
-.baap .name {
-  font-size: 2em;
-}
+  label {
+    padding-bottom: 0.2em;
+  }
 
-.baap .title {
-  padding-right: 0.4em;
-}
+  .name {
+    font-size: 2em;
+  }
 
-.baap label {
-  padding-bottom: 0.2em;
+  .title {
+    padding-right: 0.4em;
+  }
 }

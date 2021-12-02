@@ -8,33 +8,31 @@ let autoLootEnabled = false
 let autoSlayerEnabled = false
 let desiredMobs = ''
 let autoFoodEnabled = false
+let autoRaiderEnabled = false
+let autoMinerEnabled = false
 
 storage.get('autoloot', (result) => autoLootEnabled = result.autoloot)
 storage.get('autoslayer', (result) => autoSlayerEnabled = result.autoslayer)
 storage.get('desiredmobs', (result) => desiredMobs = result.desiredmobs)
 storage.get('autofood', (result) => autoFoodEnabled = result.autofood)
+storage.get('autominer', (result) => autoMinerEnabled = result.autominer)
+storage.get('golbinraider', (result) => autoRaiderEnabled = result.golbinraider)
 
 setInterval(() => {
   try {
     autoLooter()
+    autoFood()
   } catch (error) {
-    console.log("Something went wrong with autoLooter", error)
+    console.log("Something went wrong with autoLooter or autoFood", error)
   }
 }, 60000)
 
 setInterval(() => {
   try {
-    autoFood()
-  } catch (error) {
-    console.log("Something went wrong with the foodSwapper", error)
-  }
-}, 120000)
-
-setInterval(() => {
-  try {
     autoSlayer()
+    autoMiner()
   } catch (error) {
-    console.log("Something went wrong with autoSlayer", error)
+    console.log("Something went wrong with autoSlayer or autoMiner", error)
   }
 }, 3000)
 
@@ -105,6 +103,56 @@ const autoSlayer = () => {
     if (isDesiredMonster && currentMonster !== '-' && currentMonster !== currentSlayerTask) {
       moveToMonster.click()
       if (newTaskButton.innerText === 'Cancel') newTaskButton.click()
+    }
+  }
+}
+
+const autoMiner = () => {
+  storage.get('autominer', (result) => autoMinerEnabled = result.autominer)
+  if (!autoMinerEnabled) return
+
+  const miningContainer = document.getElementById('mining-ores-container')
+  if (!miningContainer) return
+
+  // Index of rocks: 0 = Rune Essence, 10 = Dragonite Ore
+  // Place rocks you want to mine in mineRocks array in the priority order
+  let allRocks = document.querySelectorAll('mining-rock')
+  let mineRocks = []
+  mineRocks[0] = allRocks[9]
+  mineRocks[1] = allRocks[8]
+  mineRocks[2] = allRocks[7]
+
+  // Finds the first prioritized rock with HP
+  let theRock = mineRocks.find(rock => 
+    Number(rock.querySelector('.progress-bar.bg-danger').style.width.replace('%', '')) > 0
+  )
+
+  // Click it if it's not active
+  let rockActive = theRock.querySelector('.block-content small').innerText === "Mining"
+  if (!rockActive) {
+    theRock.firstElementChild.click()
+  }
+}
+
+const autoRaider = () => {
+  storage.get('golbinraider', (result) => autoRaiderEnabled = result.golbinraider)
+  if (!autoRaiderEnabled) return
+
+  let gearContainer = document.querySelector('#combat-menu-0')
+  if (!gearContainer) return
+
+  let pickerContainer = document.querySelector('.swal2-modal')
+  if (pickerContainer) {
+    let buttons = document.querySelectorAll('.swal2-modal button.m-2')
+    let weapon = document.querySelector('#combat-menu-0 #combat-equipment-slot-4-0')
+    let weaponText = weapon.src.match(/(?<=bank\/).*?(?=.png)/g)[0]
+
+    if (weaponText === 'weapon_sword' || weaponText === 'weapon_scimitar_bronze') {
+      buttons[0].click()
+      let pickButtons = document.querySelectorAll('.swal2-modal button.btn-outline-success')
+      pickButtons.forEach(button => {
+        let pickWeaponText = button.innerText.match(/(?<=x ).*?(?=\\n)/g)[0]
+      })
     }
   }
 }

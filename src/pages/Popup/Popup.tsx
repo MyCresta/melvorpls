@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import './Popup.css'
+import './Popup.scss'
 
 const storage = chrome.storage.sync
 
@@ -8,6 +8,8 @@ const Popup: React.FC = () => {
   const [isAutoSlayer, setAutoSlayer] = useState(false)
   const [desiredMobs, setDesiredMobs] = useState('')
   const [isAutoFood, setAutoFood] = useState(false)
+  const [isAutoMiner, setAutoMiner] = useState(false)
+  const [isGolbinRaider, setGolbinRaider] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
   if (!loaded) {
@@ -16,6 +18,8 @@ const Popup: React.FC = () => {
     storage.get('autoslayer', (result) => setAutoSlayer(result.autoslayer))
     storage.get('desiredmobs', (result) => setDesiredMobs(result.desiredmobs))
     storage.get('autofood', (result) => setAutoFood(result.autofood))
+    storage.get('autominer', (result) => setAutoMiner(result.autominer))
+    storage.get('golbinraider', (result) => setGolbinRaider(result.golbinraider))
   }
 
   const handleLootChange = (e: any) => {
@@ -42,7 +46,17 @@ const Popup: React.FC = () => {
     storage.set({ 'autofood': eventChecked })
   }
 
+  const handleMinerChange = (e: any) => {
+    const eventChecked = e.target.checked
+    setAutoMiner(eventChecked)
+    storage.set({ 'autominer': eventChecked })
+  }
 
+  const handleGolbinChange = (e: any) => {
+    const eventChecked = e.target.checked
+    setGolbinRaider(eventChecked)
+    storage.set({ 'golbinraider': eventChecked })
+  }
 
   return (
     <div className="App">
@@ -65,6 +79,22 @@ const Popup: React.FC = () => {
           />
         </label>
 
+        <label className="autominer">
+          <span className="title">Autominer</span>
+          <input type="checkbox"
+            checked={isAutoMiner}
+            onChange={(e) => handleMinerChange(e)}
+          />
+        </label>
+
+        <label className="golbinraider">
+          <span className="title">Golbin Raider</span>
+          <input type="checkbox"
+            checked={isGolbinRaider}
+            onChange={(e) => handleGolbinChange(e)}
+          />
+        </label>
+
         <label className="autoslayer">
           <span className="title">Autoslayer</span>
           <input type="checkbox"
@@ -72,6 +102,7 @@ const Popup: React.FC = () => {
             onChange={(e) => handleSlayerChange(e)}
           />
         </label>
+
         <label className="autoslayermobs">
           <span className="title">Mobs</span>
           <input type="text"
