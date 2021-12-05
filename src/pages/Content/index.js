@@ -10,12 +10,14 @@ let desiredMobs = ''
 let autoFoodEnabled = false
 let autoRaiderEnabled = false
 let autoMinerEnabled = false
+let desiredOres = ''
 
 storage.get('autoloot', (result) => autoLootEnabled = result.autoloot)
 storage.get('autoslayer', (result) => autoSlayerEnabled = result.autoslayer)
 storage.get('desiredmobs', (result) => desiredMobs = result.desiredmobs)
 storage.get('autofood', (result) => autoFoodEnabled = result.autofood)
 storage.get('autominer', (result) => autoMinerEnabled = result.autominer)
+storage.get('desiredores', (result) => desiredOres = result.desiredores)
 storage.get('golbinraider', (result) => autoRaiderEnabled = result.golbinraider)
 
 setInterval(() => {
@@ -114,13 +116,22 @@ const autoMiner = () => {
   const miningContainer = document.getElementById('mining-ores-container')
   if (!miningContainer) return
 
+  storage.get('desiredores', (result) => desiredOres = result.desiredores)
+
   // Index of rocks: 0 = Rune Essence, 10 = Dragonite Ore
-  // Place rocks you want to mine in mineRocks array in the priority order
-  let allRocks = document.querySelectorAll('mining-rock')
+  let allRocks = document.querySelectorAll('mining-rock:not(.d-none)')
   let mineRocks = []
-  mineRocks[0] = allRocks[9]
-  mineRocks[1] = allRocks[8]
-  mineRocks[2] = allRocks[7]
+  if (desiredOres) {
+    const desiredOresList = desiredOres.split(',')
+    desiredOresList.forEach((ore, index) => {
+      mineRocks[index] = allRocks[ore]
+    })
+  } else {
+    allRocks.forEach(rock => {
+      mineRocks.push(rock)
+    })
+    mineRocks = mineRocks.reverse()
+  }
 
   // Finds the first prioritized rock with HP
   let theRock = mineRocks.find(rock => 

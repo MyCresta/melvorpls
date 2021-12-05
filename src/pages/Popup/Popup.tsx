@@ -9,6 +9,7 @@ const Popup: React.FC = () => {
   const [desiredMobs, setDesiredMobs] = useState('')
   const [isAutoFood, setAutoFood] = useState(false)
   const [isAutoMiner, setAutoMiner] = useState(false)
+  const [desiredOres, setDesiredOres] = useState('')
   const [isGolbinRaider, setGolbinRaider] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
@@ -19,6 +20,7 @@ const Popup: React.FC = () => {
     storage.get('desiredmobs', (result) => setDesiredMobs(result.desiredmobs))
     storage.get('autofood', (result) => setAutoFood(result.autofood))
     storage.get('autominer', (result) => setAutoMiner(result.autominer))
+    storage.get('desiredores', (result) => setDesiredOres(result.desiredores))
     storage.get('golbinraider', (result) => setGolbinRaider(result.golbinraider))
   }
 
@@ -52,6 +54,12 @@ const Popup: React.FC = () => {
     storage.set({ 'autominer': eventChecked })
   }
 
+  const handleOreChange = (e: any) => {
+    const eventValue = e.target.value
+    setDesiredOres(eventValue)
+    storage.set({ 'desiredores': eventValue })
+  }
+
   const handleGolbinChange = (e: any) => {
     const eventChecked = e.target.checked
     setGolbinRaider(eventChecked)
@@ -79,6 +87,14 @@ const Popup: React.FC = () => {
           />
         </label>
 
+        <label className="golbinraider">
+          <span className="title">Golbin Raider</span>
+          <input type="checkbox"
+            checked={isGolbinRaider}
+            onChange={(e) => handleGolbinChange(e)}
+          />
+        </label>
+
         <label className="autominer">
           <span className="title">Autominer</span>
           <input type="checkbox"
@@ -87,11 +103,12 @@ const Popup: React.FC = () => {
           />
         </label>
 
-        <label className="golbinraider">
-          <span className="title">Golbin Raider</span>
-          <input type="checkbox"
-            checked={isGolbinRaider}
-            onChange={(e) => handleGolbinChange(e)}
+        <label className="autominerore">
+          <span className="title">Ore</span>
+          <input type="text"
+            value={desiredOres}
+            onChange={(e) => setDesiredOres(e.target.value)}
+            onBlur={(e) => handleOreChange(e)}
           />
         </label>
 
